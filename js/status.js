@@ -31,13 +31,13 @@ function render(row){
 const api = 'https://api.github.com/repos/naminglesss/malencholy/actions/';
 let request, timer, previous;
 async function get(path, signal){
-  const response = await fetch(api+path,{signal,cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});
+  const response = await fetch(api+path,{signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
   if(!response.ok) throw Error();
   return response.json();
 }
 async function latest(signal){
-  const runs = await get('workflows/status.yml/runs?branch=main&status=success&per_page=1',signal);
-  const run = runs.workflow_runs[0];
+  const runs = await get('workflows/status.yml/runs?status=success&per_page=10&checked='+Math.floor(Date.now()/30000),signal);
+  const run = runs.workflow_runs.find(r => (!r.head_branch || r.head_branch === 'main') && ['workflow_dispatch','schedule','push'].includes(r.event));
   if(!Number.isSafeInteger(run?.id)) throw Error();
   if(previous?.run === run.id && previous.attempt === run.run_attempt) return previous;
   const data = await get('runs/'+run.id+'/jobs',signal);
