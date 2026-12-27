@@ -1,64 +1,85 @@
 (() => {
 'use strict';
 const { $, make } = Malencholy;
-const endpoint='https://corsproxy.io/?url=http://51.222.117.195:25603/status';
-let request=null, timer=0;
-function stopStatus(){
+const number = n => Number.isSafeInteger(n) && n >= 0 ? n.toLocaleString() : '—';
+const clock = date => new Date(date).toLocaleString(undefined, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+function duration(seconds){
+  if(!Number.isSafeInteger(seconds) || seconds < 0) return '—';
+  if(seconds < 60) return '<1 min';
+  return [[Math.floor(seconds/86400),'d'],[Math.floor(seconds/3600)%24,'h'],[Math.floor(seconds/60)%60,'m']]
+    .filter(([value]) => value).map(([value,unit]) => value+unit).join(' ');
+}
+function render(row){
+  const age = Date.now() - row.checkedAt;
+  if(!Number.isFinite(age) || age < -120000) throw Error();
+  const stale = age > 15*60000;
+  const online = row.status === 'operational';
+  const latency = number(row.latency);
+  $('#statusText').textContent = stale ? 'Waiting for a fresh reading' :
+    online ? 'Connected to Discord' : row.status === 'disconnected' ? 'Disconnected from Discord' : 'Bot status unavailable';
+  $('#checked').textContent = 'Checked '+clock(row.checkedAt)+(stale ? ' · This reading has expired.' :
+    row.status === 'unreachable' ? ' · The monitor couldn’t reach the bot.' : '');
+  $('#overview').hidden = !online;
+  if(!online) return;
+  $('#readingTitle').textContent = stale ? 'Last known readings' : 'Latest readings';
+  $('#timeUp').textContent = duration(row.uptimeSeconds);
+  $('#latency').textContent = latency === '—' ? latency : latency+' ms';
+  $('#servers').textContent = number(row.servers);
+  $('#users').textContent = number(row.users);
+  $('#shards').replaceChildren(make('p','Shard '+number(row.id)+' · '+(stale ? 'Last seen ' : 'Connected at ')+clock(row.checkedAt)));
+}
+const api = 'https://api.github.com/repos/naminglesss/malencholy/actions/';
+let request, timer, previous;
+async function get(path, signal){
+  const response = await fetch(api+path,{signal,cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!response.ok) throw Error();
+  return response.json();
+}
+async function latest(signal){
+  const runs = await get('workflows/status.yml/runs?branch=main&status=success&per_page=1',signal);
+  const run = runs.workflow_runs[0];
+  if(!Number.isSafeInteger(run?.id)) throw Error();
+  if(previous?.run === run.id && previous.attempt === run.run_attempt) return previous;
+  const data = await get('runs/'+run.id+'/jobs',signal);
+  const job = data.jobs.find(j => j.conclusion==='success' && j.name.startsWith('Status '));
+  if(!job || !/^Status [0-9]{10} (operational|disconnected|unreachable)(?: (?:[0-9]+|-)){5}$/.test(job.name)) throw Error();
+  const [,timestamp,status,...metrics] = job.name.split(' ');
+  const [id,uptimeSeconds,latency,servers,users] = metrics.map(Number);
+  return {run:run.id,attempt:run.run_attempt,checkedAt:Number(timestamp)*1000,status,id,uptimeSeconds,latency,servers,users};
+}
+function stop(){
   clearTimeout(timer);
   request?.abort();
   request=null;
 }
-function showStatus(rows){
-  const numeric=(key,avg=false)=>{
-    if(rows.some(r=>!Number.isFinite(r[key])||r[key]<0))return '—';
-    const sum=rows.reduce((n,r)=>n+r[key],0);
-    return avg?Math.round(sum/rows.length)+' ms':sum.toLocaleString();
-  };
-  $('#statusText').textContent=rows.every(r=>r.status==='operational')?'All shards are responding normally':'Some shards are having trouble';
-  $('#checked').textContent='Updated at '+new Date().toLocaleTimeString();
-  $('#timeUp').textContent=rows[0].uptime??'—';
-  $('#latency').textContent=numeric('latency',true);
-  $('#servers').textContent=numeric('servers');
-  $('#users').textContent=numeric('users');
-  $('#shards').replaceChildren(...rows.map((r,i)=>make('p','Shard '+(r.id??i)+' · '+r.status+' · '+(Number.isFinite(r.latency)?r.latency+' ms':'—')+' · '+(r.servers??'—')+' servers · '+(r.uptime??'—'))));
-  $('#overview').hidden=false;
-}
-async function checkStatus(){
-  stopStatus();
-  const task=new AbortController();
-  request=task;
-  const expiry=setTimeout(()=>task.abort(),8000);
+async function check(){
+  stop();
+  const task = request = new AbortController();
+  const expiry = setTimeout(()=>task.abort(),12000);
   $('#refresh').disabled=true;
-  $('#statusText').textContent='Contacting Malencholy…';
-  $('#checked').textContent='';
-  $('#overview').hidden=$('#published').hidden=true;
-  try{
-    const response=await fetch(endpoint,{signal:task.signal,cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'});
-    if(!response.ok) throw Error();
-    const data=await response.json(),rows=Array.isArray(data)?data:[data];
-    if(!rows.length||!rows.every(r=>r&&typeof r.status==='string'&&r.status))throw Error();
-    if(task===request)showStatus(rows);
-  }catch{
-    if(task===request){
-      $('#published').hidden=false;
-      $('#statusText').textContent='Live readings unavailable';
-      $('#checked').textContent='The status service didn’t respond. Last attempt at '+new Date().toLocaleTimeString()+'.';
-    }
-  }finally{
+  try {
+    const row = await latest(task.signal);
+    if(request!==task) return;
+    render(row);
+    previous=row;
+  } catch {
+    if(request!==task) return;
+    if(previous) render(previous);
+    else $('#overview').hidden=true;
+    $('#statusText').textContent='Couldn’t refresh status';
+    $('#checked').textContent=previous ? 'Last reading from '+clock(previous.checkedAt) : 'No reading available. Please try again later.';
+    if(previous) $('#readingTitle').textContent='Last known readings';
+  } finally {
     clearTimeout(expiry);
-    if(task===request){
+    if(request===task){
       $('#refresh').disabled=false;
-      timer=setTimeout(checkStatus,60000);
+      timer=setTimeout(check,300000);
     }
   }
 }
-$('#refresh').addEventListener('click',checkStatus);
-
-addEventListener('pagehide',stopStatus);
-addEventListener('pageshow',e=>{if(e.persisted && !document.hidden) checkStatus()});
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden) stopStatus();
-  else checkStatus();
-});
-if(!document.hidden) checkStatus();
+$('#refresh').addEventListener('click',check);
+addEventListener('pagehide',stop);
+addEventListener('pageshow',e=>{if(e.persisted && !document.hidden) check()});
+document.addEventListener('visibilitychange',()=>document.hidden ? stop() : check());
+if(!document.hidden) check();
 })();
