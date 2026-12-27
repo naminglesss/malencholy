@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Commands — Malencholy</title>
-<meta name="description" content="Search 631 Discord commands in 19 categories. Check arguments and permissions and copy a Malencholy command for your server.">
+<meta name="description" content="Find the right Malencholy command for your Discord server. Explore 19 categories and copy commands with their usage details.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42' fill='white'%3E%3Crect width='42' height='42' rx='10' fill='%23000000'/%3E%3Cpath d='M36.9 25.1A18.5 18.5 0 1 1 17.5 3.3 15.6 15.6 0 0 0 36.9 25.1ZM28 1Q29 11 38 12 29 13 28 23 27 13 18 12 27 11 28 1Z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/malencholy/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/malencholy/Inter-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/shared.css?v=5c1ae4f5">
+<script src="js/loader.js?v=fe538a65"></script>
+<link rel="stylesheet" href="css/shared.css?v=08623a78">
 <link rel="stylesheet" href="css/commands.css?v=9de35a69">
 <script defer src="js/shared.js?v=0c0890e9"></script>
-<script defer src="js/command-data.js?v=18033e76"></script>
-<script defer src="js/commands.js?v=b0506dd1"></script>
+<script defer src="js/command-data.js?v=9ac719ba"></script>
+<script defer src="js/commands.js?v=02d4cc19"></script>
 </head>
 <body class="interior" id="top">
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -41,6 +42,10 @@
 <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M12 8v13M12 8c-11 .6-8-8-3.6-5.4 2 1.2 2.7 4 3.6 5.4Zm0 0c11 .6 8-8 3.6-5.4-2 1.2-2.7 4-3.6 5.4Z"/><rect x="2" y="8" width="20" height="4.2" rx="1.25"/></symbol>
 </defs>
 </svg>
+<div class="eclipse" aria-hidden="true">
+  <span class="loader-orbit"><svg class="icon"><use href="#i-mark"/></svg></span>
+  <strong>Malencholy</strong>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
   <div class="wrap mast">
@@ -63,12 +68,12 @@
   <div class="sky inner-sky" aria-hidden="true"><canvas id="stars"></canvas><div class="shooter s1"></div><div class="shooter s2"></div></div>
   <section class="wrap section" id="commands" aria-labelledby="commandsHeading">
     <div class="intro reveal">
-      <h1 id="commandsHeading">Malencholy Commands</h1>
-      <p>Search 631 commands across 19 categories.</p>
+      <h1 id="commandsHeading">Command directory</h1>
+      <p>Browse 631 commands in 19 categories. Select one for usage and permissions.</p>
     </div>
     <div class="catalog reveal">
       <div class="filters">
-        <label class="search"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input type="search" id="query" placeholder="Search commands..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search commands"><kbd>/</kbd></label>
+        <label class="search"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input type="search" id="query" placeholder="Try “welcome” or “roles”" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search commands"><kbd>/</kbd></label>
         <div class="selectwrap category"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-roles"/></svg><select id="category" aria-label="Filter commands by category"><option value="all">All categories</option><option value="primary">Primary (157)</option><option value="moderation">Moderation (144)</option><option value="utility">Utility (88)</option><option value="antiraid">Antiraid (8)</option><option value="autorole">Autorole (15)</option><option value="reaction">Reaction (22)</option><option value="levels">Levels (27)</option><option value="antinuke">Antinuke (15)</option><option value="logging">Logging (7)</option><option value="giveaways">Giveaways (9)</option><option value="starboard">Starboard (13)</option><option value="clownboard">Clownboard (15)</option><option value="lastfm">Last.fm (12)</option><option value="economy">Economy (11)</option><option value="voicemaster">VoiceMaster (24)</option><option value="fun">Fun (8)</option><option value="roblox">Roblox (11)</option><option value="roleplay">Roleplay (31)</option><option value="socials">Socials (14)</option></select><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></div>
       </div>
       <div class="quick" role="group" aria-label="Quick filters">
@@ -80,14 +85,14 @@
         <button data-cat="giveaways" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gift"/></svg>Giveaways</button>
         <button data-cat="socials" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tv"/></svg>Socials</button>
       </div>
-      <div class="results-info"><span id="count" role="status"></span><a class="link" id="prefix" href="docs.html">Default prefix <code>,</code></a></div>
+      <div class="results-info"><span id="count" role="status"></span><a class="link" id="prefix" href="docs.html">Command prefix <code>,</code></a></div>
       <div class="command-list" id="list"></div>
       <div class="pages" id="pager">
         <button type="button" class="btn dark" id="prev">Previous</button>
         <div class="page-number"><label for="page">Page</label><div class="selectwrap"><select id="page"></select><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></div><span id="total"></span></div>
         <button type="button" class="btn dark" id="next">Next</button>
       </div>
-      <noscript>Enable JavaScript to search the commands.</noscript>
+      <noscript>Turn on JavaScript to browse the directory.</noscript>
     </div>
   </section>
 </main>
@@ -95,7 +100,7 @@
   <div class="wrap footrow">
     <a class="credit" href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg>© Malencholy</a>
     <nav aria-label="Resources">
-      <a href="https://discord.com/oauth2/authorize?client_id=1413945312283988220&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite to Discord</a>
+      <a href="https://discord.com/oauth2/authorize?client_id=1413945312283988220&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Add to Discord</a>
       <a href="docs.html">Docs</a>
       <a href="https://discord.gg/hHWEurhSHA" target="_blank" rel="noopener noreferrer">Support</a>
       <a href="privacy.html">Privacy Policy</a>
@@ -107,7 +112,7 @@
   <div class="pad">
     <h2 id="cmdName"></h2><p id="cmdDesc"></p>
     <dl><dt>Arguments</dt><dd id="args"></dd><dt>Permissions</dt><dd id="perms"></dd></dl>
-    <button type="button" class="btn white" id="copyCmd"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copy command</button>
+    <button type="button" class="btn white" id="copyCmd"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copy to clipboard</button>
     <span class="notice" role="status"></span>
   </div>
 </dialog>

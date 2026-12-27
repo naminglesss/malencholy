@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Status — Malencholy</title>
-<meta name="description" content="Check Malencholy’s Discord bot availability, latency, uptime and shard status.">
+<meta name="description" content="See whether Malencholy is responding and review shard health, uptime and latency.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42' fill='white'%3E%3Crect width='42' height='42' rx='10' fill='%23000000'/%3E%3Cpath d='M36.9 25.1A18.5 18.5 0 1 1 17.5 3.3 15.6 15.6 0 0 0 36.9 25.1ZM28 1Q29 11 38 12 29 13 28 23 27 13 18 12 27 11 28 1Z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/malencholy/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/malencholy/Inter-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/shared.css?v=5c1ae4f5">
+<script src="js/loader.js?v=fe538a65"></script>
+<link rel="stylesheet" href="css/shared.css?v=08623a78">
 <link rel="stylesheet" href="css/guides.css?v=9734f8d7">
 <script defer src="js/shared.js?v=0c0890e9"></script>
-<script defer src="js/status.js?v=3e3e59fa"></script>
+<script defer src="js/status.js?v=404a3402"></script>
 </head>
 <body class="interior" id="top">
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -30,6 +31,10 @@
 <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5m5 4a9 9 0 0 1-15.5 6.2L3 16m0 5v-5h5"/></symbol>
 </defs>
 </svg>
+<div class="eclipse" aria-hidden="true">
+  <span class="loader-orbit"><svg class="icon"><use href="#i-mark"/></svg></span>
+  <strong>Malencholy</strong>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
   <div class="wrap mast">
@@ -51,22 +56,22 @@
 <main id="main">
   <div class="sky inner-sky" aria-hidden="true"><canvas id="stars"></canvas><div class="shooter s1"></div><div class="shooter s2"></div></div>
   <section class="wrap section" id="status" aria-labelledby="statusTitle">
-    <div class="intro"><h1 id="statusTitle">Malencholy Status</h1></div>
+    <div class="intro"><h1 id="statusTitle">Bot status</h1></div>
     <div class="panel">
     <div class="pad">
-    <noscript>Enable JavaScript to check the live status.</noscript>
-    <h2 id="statusText" role="status">Checking status…</h2>
+    <noscript>Turn on JavaScript for live updates.</noscript>
+    <h2 id="statusText" role="status">Contacting Malencholy…</h2>
     <p id="checked"></p>
     <div id="published" hidden>
-      <h3>Published figures</h3>
+      <h3>Published stats · not live</h3>
       <dl class="status-grid"><div><dt>Servers</dt><dd>100+</dd></div><div><dt>Users</dt><dd>100+</dd></div><div><dt>Uptime</dt><dd>99.99%</dd></div></dl>
     </div>
     <div id="overview" hidden>
-      <h3>Overview</h3>
+      <h3>Current readings</h3>
       <dl class="status-grid"><div><dt>Uptime</dt><dd id="timeUp">—</dd></div><div><dt>Latency</dt><dd id="latency">—</dd></div><div><dt>Servers</dt><dd id="servers">—</dd></div><div><dt>Users</dt><dd id="users">—</dd></div></dl>
       <h3>Shards</h3><div id="shards"></div>
     </div>
-    <div class="status-actions"><button type="button" id="refresh" class="btn dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>Refresh</button><a class="link" href="https://discord.gg/UdFTPjhETq" target="_blank" rel="noopener noreferrer">Support</a></div>
+    <div class="status-actions"><button type="button" id="refresh" class="btn dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>Check again</button><a class="link" href="https://discord.gg/UdFTPjhETq" target="_blank" rel="noopener noreferrer">Support</a></div>
   </div>
     </div>
   </section>
@@ -75,7 +80,7 @@
   <div class="wrap footrow">
     <a class="credit" href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg>© Malencholy</a>
     <nav aria-label="Resources">
-      <a href="https://discord.com/oauth2/authorize?client_id=1413945312283988220&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite to Discord</a>
+      <a href="https://discord.com/oauth2/authorize?client_id=1413945312283988220&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Add to Discord</a>
       <a href="docs.html">Docs</a>
       <a href="https://discord.gg/hHWEurhSHA" target="_blank" rel="noopener noreferrer">Support</a>
       <a href="privacy.html">Privacy Policy</a>

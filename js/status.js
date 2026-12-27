@@ -14,8 +14,8 @@ function showStatus(rows){
     const sum=rows.reduce((n,r)=>n+r[key],0);
     return avg?Math.round(sum/rows.length)+' ms':sum.toLocaleString();
   };
-  $('#statusText').textContent=rows.every(r=>r.status==='operational')?'All systems operational':'Degraded performance detected';
-  $('#checked').textContent='Last checked '+new Date().toLocaleTimeString();
+  $('#statusText').textContent=rows.every(r=>r.status==='operational')?'All shards are responding normally':'Some shards are having trouble';
+  $('#checked').textContent='Updated at '+new Date().toLocaleTimeString();
   $('#timeUp').textContent=rows[0].uptime??'—';
   $('#latency').textContent=numeric('latency',true);
   $('#servers').textContent=numeric('servers');
@@ -29,7 +29,7 @@ async function checkStatus(){
   request=task;
   const expiry=setTimeout(()=>task.abort(),8000);
   $('#refresh').disabled=true;
-  $('#statusText').textContent='Checking status…';
+  $('#statusText').textContent='Contacting Malencholy…';
   $('#checked').textContent='';
   $('#overview').hidden=$('#published').hidden=true;
   try{
@@ -41,8 +41,8 @@ async function checkStatus(){
   }catch{
     if(task===request){
       $('#published').hidden=false;
-      $('#statusText').textContent='Live status unavailable';
-      $('#checked').textContent='Couldn’t reach the status service. Last tried '+new Date().toLocaleTimeString()+'.';
+      $('#statusText').textContent='Live readings unavailable';
+      $('#checked').textContent='The status service didn’t respond. Last attempt at '+new Date().toLocaleTimeString()+'.';
     }
   }finally{
     clearTimeout(expiry);

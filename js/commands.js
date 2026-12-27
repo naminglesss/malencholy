@@ -43,7 +43,7 @@ function showCommand(name){
   $('#args').replaceChildren(...cmd[3].split('|').map(arg=>make('code',arg.trim())));
   $('#perms').textContent=cmd[4];
   $('.notice').textContent='';
-  $('#copyCmd').replaceChildren(icon('copy'),'Copy command');
+  $('#copyCmd').replaceChildren(icon('copy'),'Copy to clipboard');
   clearTimeout(copyTimer);
   $('#command').showModal();
   $('#command').scrollTop=0;
@@ -67,14 +67,14 @@ async function copyCommand(value,btn){
       location.href='docs.html#vanity-roles';return;
     }
     if(!$('#command').open)showCommand(value.slice(1));
-    $('.notice').textContent='Select the command above to copy it.';
+    $('.notice').textContent='Highlight the command name to copy it manually.';
     return;
   }
   if(btn.id==='copyCmd'){
     clearTimeout(copyTimer);
     btn.replaceChildren(icon('check'),'Copied');
     $('.notice').textContent='Copied '+value;
-    copyTimer=setTimeout(()=>{btn.replaceChildren(icon('copy'),'Copy command');$('.notice').textContent=''},2200);
+    copyTimer=setTimeout(()=>{btn.replaceChildren(icon('copy'),'Copy to clipboard');$('.notice').textContent=''},2200);
   }else{
     btn.replaceChildren(icon('check'));
     setTimeout(()=>btn.replaceChildren(icon('copy')),1800);
@@ -85,9 +85,10 @@ async function copyCommand(value,btn){
   }
 }
 $('#copyCmd').addEventListener('click',e=>copyCommand(active,e.currentTarget));
-function rowElement({row:[name,cat,description]}){
+function rowElement({row:[name,cat,description]}, order){
   const guide=cat==='docs';
   const el=make('div',null,guide?'command-row docrow':'command-row');
+  el.style.setProperty('--order', order);
   const button=make('button',null,'entry');
   button.type='button';
   if(!guide) button.setAttribute('aria-haspopup','dialog');
@@ -113,12 +114,12 @@ function showPage(number,move=false){
   list.replaceChildren(...results.slice(start,end).map(rowElement));
   if(!results.length){
     const box=make('div',null,'empty');
-    const reset=make('button','Clear filters','btn dark');
+    const reset=make('button','Reset search','btn dark');
     reset.type='button';
     reset.addEventListener('click',()=>{
       category.value='all';query.value='';apply();query.focus();
     });
-    box.append(make('p','No commands found'),reset);
+    box.append(make('p','Nothing matched your search.'),reset);
     list.append(box);
   }
   $('#pager').hidden=pages<=1;

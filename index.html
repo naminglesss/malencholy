@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Malencholy — Discord’s All-in-One Bot</title>
-<meta name="description" content="Protect and manage your Discord server with Malencholy. Browse moderation, logging, roles, leveling, economy and voice commands, or open the setup guide.">
+<title>Malencholy — Moderation and Community Tools for Discord</title>
+<meta name="description" content="Meet Malencholy, a Discord bot for stopping raids, tracking activity, assigning roles and rewarding members.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42' fill='white'%3E%3Crect width='42' height='42' rx='10' fill='%23000000'/%3E%3Cpath d='M36.9 25.1A18.5 18.5 0 1 1 17.5 3.3 15.6 15.6 0 0 0 36.9 25.1ZM28 1Q29 11 38 12 29 13 28 23 27 13 18 12 27 11 28 1Z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/malencholy/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/malencholy/Inter-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/shared.css?v=5c1ae4f5">
+<script src="js/loader.js?v=fe538a65"></script>
+<link rel="stylesheet" href="css/shared.css?v=08623a78">
 <link rel="stylesheet" href="css/index.css?v=19e06e9e">
 <script defer src="js/shared.js?v=0c0890e9"></script>
-<script defer src="js/index.js?v=0c31c073"></script>
+<script defer src="js/index.js?v=8f8d4ba0"></script>
 </head>
 <body class="home" id="top">
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -42,6 +43,10 @@
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
 </defs>
 </svg>
+<div class="eclipse" aria-hidden="true">
+  <span class="loader-orbit"><svg class="icon"><use href="#i-mark"/></svg></span>
+  <strong>Malencholy</strong>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
   <div class="wrap mast">
@@ -69,13 +74,13 @@
     </div>
     <div class="wrap heroGrid">
       <div class="headline">
-        <a class="eyebrow" href="faq.html" id="free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-stars"/></svg> Free to add to your server</a>
+        <a class="eyebrow" href="faq.html" id="free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-stars"/></svg> Free for your server</a>
         <h1 id="title">Malencholy</h1>
-        <p class="tagline">Discord’s premier all-in-one app</p>
-        <p class="description">Advanced protection, detailed logging, rich economy tools, and streamlined server management in a <span>single reliable Discord bot.</span></p>
+        <p class="tagline">One Discord bot for the whole server.</p>
+        <p class="description">Stop raids, track changes, and give members a reason to come back with daily rewards and custom roles.</p>
         <div class="actions">
-          <a class="btn white" href="https://discord.com/oauth2/authorize?client_id=1413945312283988220&amp;permissions=8&amp;scope=bot%20applications.commands" rel="noopener noreferrer" target="_blank"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>Invite to Discord</a>
-          <a class="btn dark" href="commands.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg>View Commands</a>
+          <a class="btn white" href="https://discord.com/oauth2/authorize?client_id=1413945312283988220&amp;permissions=8&amp;scope=bot%20applications.commands" rel="noopener noreferrer" target="_blank"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>Add to Discord</a>
+          <a class="btn dark" href="commands.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg>Explore commands</a>
         </div>
       </div>
       <div class="space" role="group" aria-label="Featured commands">
@@ -120,7 +125,7 @@
   </section>
 
   <section class="glance wrap" aria-labelledby="atGlance">
-    <h2 id="atGlance">At a glance</h2>
+    <h2 id="atGlance">Malencholy in numbers</h2>
     <dl>
       <div><dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-server"/></svg>Servers</dt><dd>100+</dd></div>
       <div><dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>Users</dt><dd>100+</dd></div>
@@ -133,7 +138,7 @@
   <div class="wrap footrow">
     <a class="credit" href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg>© Malencholy</a>
     <nav aria-label="Resources">
-      <a href="https://discord.com/oauth2/authorize?client_id=1413945312283988220&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite to Discord</a>
+      <a href="https://discord.com/oauth2/authorize?client_id=1413945312283988220&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Add to Discord</a>
       <a href="docs.html">Docs</a>
       <a href="https://discord.gg/hHWEurhSHA" target="_blank" rel="noopener noreferrer">Support</a>
       <a href="privacy.html">Privacy Policy</a>
