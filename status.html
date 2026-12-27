@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/shared.css?v=08623a78">
 <link rel="stylesheet" href="css/guides.css?v=9734f8d7">
 <script defer src="js/shared.js?v=0c0890e9"></script>
-<script defer src="js/status.js?v=404a3402"></script>
+<script defer src="js/status.js?v=botstats1"></script>
 </head>
 <body class="interior" id="top">
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -59,19 +59,16 @@
     <div class="intro"><h1 id="statusTitle">Bot status</h1></div>
     <div class="panel">
     <div class="pad">
-    <noscript>Turn on JavaScript for live updates.</noscript>
-    <h2 id="statusText" role="status">Contacting Malencholy…</h2>
+    <noscript>Turn on JavaScript to check bot status.</noscript>
+    <h2 id="statusText" role="status">Checking Malencholy…</h2>
     <p id="checked"></p>
-    <div id="published" hidden>
-      <h3>Published stats · not live</h3>
-      <dl class="status-grid"><div><dt>Servers</dt><dd>100+</dd></div><div><dt>Users</dt><dd>100+</dd></div><div><dt>Uptime</dt><dd>99.99%</dd></div></dl>
-    </div>
+    <p>Checks are scheduled every five minutes. Results may be delayed.</p>
     <div id="overview" hidden>
-      <h3>Current readings</h3>
-      <dl class="status-grid"><div><dt>Uptime</dt><dd id="timeUp">—</dd></div><div><dt>Latency</dt><dd id="latency">—</dd></div><div><dt>Servers</dt><dd id="servers">—</dd></div><div><dt>Users</dt><dd id="users">—</dd></div></dl>
-      <h3>Shards</h3><div id="shards"></div>
+      <h3 id="readingTitle">Latest readings</h3>
+      <dl class="status-grid"><div><dt>Uptime</dt><dd id="timeUp">—</dd></div><div><dt>Latency</dt><dd id="latency">—</dd></div><div><dt>Servers</dt><dd id="servers">—</dd></div><div><dt>Server members</dt><dd id="users">—</dd></div></dl>
+      <h3>Discord connection</h3><div id="shards"></div>
     </div>
-    <div class="status-actions"><button type="button" id="refresh" class="btn dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>Check again</button><a class="link" href="https://discord.gg/UdFTPjhETq" target="_blank" rel="noopener noreferrer">Support</a></div>
+    <div class="status-actions"><button type="button" id="refresh" class="btn dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>Check again</button><a class="link" href="https://discord.gg/hHWEurhSHA" target="_blank" rel="noopener noreferrer">Support</a></div>
   </div>
     </div>
   </section>
