@@ -1,0 +1,56 @@
+name: Malencholy status
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/status.yml', 'js/status.js']
+permissions: {}
+concurrency:
+  group: malencholy-status
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    outputs:
+      reading: ${{ steps.check.outputs.reading }}
+    steps:
+      - id: check
+        name: Check public Discord connection metrics
+        shell: python
+        run: |
+          import os, time, json, http.client
+          now = lambda: int(time.time())
+          def metric(value):
+              if type(value) is int and 0 <= value <= 9007199254740991:
+                  return str(value)
+              return '-'
+          result = 'unreachable - - - - -'
+          conn = http.client.HTTPConnection('51.161.0.7', 25592, timeout=8)
+          try:
+              conn.request('GET', '/status', headers={'Accept': 'application/json'})
+              response = conn.getresponse()
+              if response.status != 200:
+                  raise ValueError()
+              row, = json.loads(response.read(4097))
+              if abs(now() - row['checkedAt']/1000) > 120:
+                  raise ValueError()
+              state = row['status']
+              if state not in ('operational', 'disconnected'):
+                  raise ValueError()
+              result = state + ' ' + ' '.join(metric(row.get(k)) for k in ('id','uptimeSeconds','latency','servers','users'))
+          except Exception as err:
+              print('No confirmed status:', type(err).__name__)
+          finally:
+              conn.close()
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('reading=' + str(now()) + ' ' + result, file=out)
+  snapshot:
+    needs: probe
+    name: "Status ${{ needs.probe.outputs.reading }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo 'Public status available in this job name'
