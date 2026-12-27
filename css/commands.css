@@ -1,0 +1,103 @@
+/* Command browser */
+.catalog{max-width:65rem;margin:auto}
+.filters{gap:.8rem}
+.search{flex:1;gap:.8rem;padding:0 1rem}
+.search input{flex:1;outline:none;box-shadow:none;color:var(--text-main);min-height:3.2rem;appearance:none}
+.search input:focus-visible{outline:none}
+input::placeholder{color:#a2a2a2;opacity:1}
+input::-webkit-search-cancel-button{cursor:pointer}
+kbd{border-radius:.38rem;padding:0 .48rem;border:1px solid #383838;line-height:1.55;font-size:.9375rem;background:#1c1c1c}
+.search:focus-within kbd{display:none}
+.category{min-width:15rem}
+.category .icon:first-child{left:1.1rem;width:1.25rem;height:1.25rem}
+.category select{padding-left:3.05rem}
+.quick{gap:.5rem;margin:1.15rem 0 1.65rem;flex-wrap:wrap}
+.quick button{gap:.45rem;letter-spacing:-.02em;font-size:.89rem;line-height:1.35;padding:.56rem .88rem;min-height:2.5rem;border:1px solid var(--border-soft);color:var(--text-muted);background:#0a0a0a;border-radius:100px}
+.quick .icon{width:1.05rem;height:1.05rem}
+.quick button:hover,.quick button[aria-pressed=true]{color:white;background:#1e1e1e;border-color:#454545}
+.quick button[aria-pressed=true]{color:#101010;background:#eee}
+.results-info{justify-content:space-between;gap:.5rem;color:var(--muted);font-size:.89rem;padding:0 .25rem .75rem;min-height:2.5rem}
+.quick+.results-info{position:relative}
+.command-list{border:1px solid var(--border-soft);border-radius:1.35rem;overflow:hidden;background:#0d0d0d}
+.command-row{position:relative;gap:.6rem;padding:0 .78rem 0 1.4rem;transition:background .25s}
+.command-row+.command-row{border-top:1px solid var(--border-soft)}
+.command-row:focus-within,.command-row:hover{background:#151515}
+.entry{flex:1;min-width:0;text-align:left;display:grid;grid-template-columns:minmax(13.75rem,32%) 1fr auto;gap:.95rem;padding:1.23rem 0}
+.entry code{font-size:1rem;overflow-wrap:anywhere}
+.entry span{font-size:.9375rem;color:var(--muted);line-height:1.5;letter-spacing:-.02em}
+.entry small{font-size:.8125rem;color:#d1d1d1;white-space:nowrap;background:#ffffff09;border:1px solid #ffffff10;border-radius:99px;padding:.18rem .65rem}
+.entry:focus-visible{outline-offset:0;border-radius:.3rem}
+.command-row .icon{width:1.13rem;height:1.13rem}
+.empty{padding:2.5rem 1rem;text-align:center}
+.empty p{font-size:1.08rem;color:#eee;margin-bottom:1rem}
+.docrow{background:#151515}.docrow small{color:var(--text-main)}
+.pages{justify-content:space-between;padding-top:1.1rem}
+.pages .btn,.empty button{min-height:2.75rem;padding:.63rem 1rem;font-size:.9rem;font-weight:400}
+.pages .btn{min-width:6rem}
+.page-number{gap:.6rem;color:var(--muted);font-size:.93rem}
+.page-number select{min-height:2.75rem;padding:.55rem 1.9rem .55rem .85rem;border-radius:.8rem}
+.page-number .icon{right:.65rem}
+#toast{position:fixed;bottom:2rem;pointer-events:none;left:50%;transform:translate(-50%,10px);background:#eee;color:#111;line-height:1.4;font-size:.94rem;padding:.86rem 1.3rem;box-shadow:0 15px 30px #0007;z-index:22;border-radius:2rem;opacity:0;transition:opacity .2s,transform .2s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* Dialogs */
+html:has(dialog[open]){overflow:hidden}
+dialog{padding:0;color:var(--text-main);background:#101010;border:1px solid var(--border-strong);border-radius:1.6rem;box-shadow:0 35px 130px #000c;max-height:85vh;max-height:min(87dvh,52rem);max-width:calc(100% - 2rem);width:32rem;overflow:auto;overscroll-behavior:contain;outline:none}
+dialog::backdrop{background:#000b;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+dialog[open]{animation:popup .22s var(--ease)}
+.bar{position:sticky;top:0;z-index:2;justify-content:space-between;flex:none;padding:.75rem 1rem .75rem 1.65rem;border-bottom:1px solid var(--border-soft);background:#111}
+.bar .iconbtn{border:1px solid var(--border-strong)}
+.small{font-size:.875rem;color:#c5c5c5}
+#cmdName{font-family:var(--mono);font-size:1.6rem;line-height:1.3;letter-spacing:-.043em;overflow-wrap:anywhere;user-select:all}
+#cmdDesc,#checked{margin-top:.6rem;color:var(--text-muted)}
+#command dt,.status-grid dt{color:var(--text-muted);font-size:.875rem;margin:1.25rem 0 .32rem}
+#command dd{display:flex;gap:.45rem;flex-wrap:wrap;color:#eee;overflow-wrap:anywhere}
+#command dd code{font-size:.94rem;max-width:100%}
+#copyCmd{width:100%;margin-top:1.7rem;min-height:3rem}
+#copyCmd .icon{width:1.12rem;height:1.12rem}
+.notice:not(:empty){display:block;font-size:.88rem;padding-top:.8rem;color:#dcdcdc;text-align:center}
+
+@media(max-width:61rem){
+ .entry{grid-template-columns:minmax(9rem,29%) 1fr auto}
+ .quick{gap:.42rem}.quick button{font-size:.875rem;padding:.55rem .7rem}
+}
+
+@media(max-width:51rem){
+ .entry{grid-template-columns:1fr auto;gap:.4rem .5rem;padding:1.1rem 0}
+ .entry span{grid-row:2;grid-column:1/-1}
+ .entry small{grid-column:2;grid-row:1}
+ .command-row{padding:0 .5rem 0 1rem;gap:.26rem}
+ .command-row .iconbtn{align-self:start;margin-top:.48rem}
+ .quick{margin:1rem 0 1.25rem}
+}
+
+@media(max-width:42rem){
+ .filters{display:grid;grid-template-columns:minmax(0,1fr);gap:.63rem}
+ .quick{margin:1rem -1.25rem .92rem;padding:.32rem 1.25rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:1.25rem;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 91%,transparent)}
+ .quick button{flex-shrink:0;white-space:nowrap;min-height:2.75rem;scroll-snap-align:start}
+ .quick button:focus-visible{outline-offset:1px}
+ .quick::-webkit-scrollbar{display:none}
+ kbd{display:none}
+ .results-info{font-size:.8125rem}
+ .pages .btn{min-width:0;font-size:.855rem;padding:.54rem .8rem}
+ .page-number{font-size:.825rem;gap:.34rem}
+ .page-number select{padding-left:.65rem}
+ .bar{padding:.7rem .7rem .7rem 1.2rem}
+ #cmdName{font-size:1.3rem}
+ dialog{max-width:calc(100% - 1.5rem);border-radius:1.25rem}
+}
+
+@media(max-width:24rem){
+ .entry{grid-template-columns:minmax(0,1fr)}
+ .entry small{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .quick{gap:.4rem;margin-inline:-1rem;padding-inline:1rem}.quick button{padding:.48rem .58rem}
+ .page-number label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #count{max-width:9.8rem}
+}
+
+@media(hover:none){
+ kbd{display:none}
+}
+
+.entry{color:var(--text-main)}
+#prefix{white-space:nowrap}
+@media(max-width:21.7rem){.pages .btn{padding-inline:.61rem}.page-number{gap:.2rem}}

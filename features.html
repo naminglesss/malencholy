@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Features — Malencholy</title>
+<meta name="description" content="Explore Malencholy’s server protection, economy, analytics, moderation, games and community features for Discord.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42' fill='white'%3E%3Crect width='42' height='42' rx='10' fill='%23000000'/%3E%3Cpath d='M36.9 25.1A18.5 18.5 0 1 1 17.5 3.3 15.6 15.6 0 0 0 36.9 25.1ZM28 1Q29 11 38 12 29 13 28 23 27 13 18 12 27 11 28 1Z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/malencholy/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/malencholy/Inter-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/shared.css?v=5c1ae4f5">
+<link rel="stylesheet" href="css/features.css?v=cbcf8efc">
+<script defer src="js/shared.js?v=0c0890e9"></script>
+<script defer src="js/features.js?v=8d803961"></script>
+</head>
+<body class="interior" id="top">
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-mark" viewBox="0 0 42 42">
+  <g fill="currentColor" stroke="none">
+    <path d="M36.9 25.1A18.5 18.5 0 1 1 17.5 3.3 15.6 15.6 0 0 0 36.9 25.1Z"/>
+    <path d="M28 1c.95 7.8 2.55 9.7 9.7 11-7.15 1.3-8.75 3.2-9.7 11-1.16-7.8-2.68-9.64-9.8-11C25.3 10.7 26.9 8.8 28 1Z"/>
+    <path d="M38.4 15.7q.4 3.55 3.6 4.15-3.2.6-3.6 4.15-.45-3.55-3.65-4.15 3.2-.6 3.65-4.15Z"/>
+  </g>
+</symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.45 9 15 10.55 24 12 15 13.45 13.45 15 12 24 10.55 15 9 13.45 0 12 9 10.55 10.55 9 12 0Z"/></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14v-2.5a9 9 0 0 1 18 0V17q0 4.5-5 4.5h-3"/><rect x="2.5" y="11.5" width="4.9" height="7.5" rx="1.9"/><rect x="16.6" y="11.5" width="4.9" height="7.5" rx="1.9"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="i-roblox" viewBox="0 0 24 24"><path fill-rule="evenodd" stroke="none" fill="currentColor" d="m5 1 18 4-4 18-18-4Zm5.3 8.3-.95 4.4 4.35 1 1-4.4Z"/></symbol>
+<symbol id="i-mask" viewBox="0 0 24 24"><path d="M3 4c5.5 1.6 12.5 1.6 18 0v6c0 6.5-4.8 10.8-9 11.7C7.8 20.8 3 16.5 3 10Z"/><path d="M7 10q1-1.8 2.5 0m5 0q1.4-1.8 2.5 0M8 14c1.8 3.5 6.2 3.5 8 0"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.3 3.5h11.4L22 10 12 21 2 10ZM2 10h20M12 21 8 10l4-6.5 4 6.5Z"/></symbol>
+</defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap mast">
+    <a class="brand" href="index.html" aria-label="Malencholy home"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg>Malencholy</a>
+    <nav id="navigation" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="features.html" aria-current="page">Features</a>
+      <a href="commands.html">Commands</a>
+      <a href="status.html">Status</a>
+      <a href="docs.html">Docs</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn dark support" href="https://discord.gg/hHWEurhSHA" rel="noopener noreferrer" target="_blank"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-headset"/></svg> Support</a>
+      <button class="iconbtn hamburger" type="button" aria-expanded="false" aria-label="Open menu" aria-controls="navigation"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="sky inner-sky" aria-hidden="true"><canvas id="stars"></canvas><div class="shooter s1"></div><div class="shooter s2"></div></div>
+  <section class="wrap section" id="features" aria-labelledby="featuresHeading">
+    <div class="intro reveal">
+      <h1 id="featuresHeading">Features</h1>
+      <p>Everything you need to run a modern Discord server.</p>
+    </div>
+    <div class="cards"><article class="feature reveal" style="--k:0">
+       <div class="art" aria-hidden="true"><div class="orbit"></div><div class="metal" style="background-position:0% 0%"></div></div>
+       <div class="feature-body"><h2>Advanced Protection</h2><p>Anti-raid, anti-nuke, and moderation safeguards to keep your community safe.</p>
+       <div class="chipset"><a class="chip" href="commands.html?command=antiraid" aria-label="View command ,antiraid">,antiraid</a><a class="chip" href="commands.html?command=antinuke" aria-label="View command ,antinuke">,antinuke</a></div></div>
+    </article>
+<article class="feature reveal" style="--k:1">
+       <div class="art" aria-hidden="true"><div class="orbit"></div><div class="metal" style="background-position:50% 0%"></div></div>
+       <div class="feature-body"><h2>Economy System</h2><p>Balances, rewards, and configurable games to keep members engaged.</p>
+       <div class="chipset"><a class="chip" href="commands.html?command=balance" aria-label="View command ,balance">,balance</a><a class="chip" href="commands.html?command=daily" aria-label="View command ,daily">,daily</a></div></div>
+    </article>
+<article class="feature reveal" style="--k:2">
+       <div class="art" aria-hidden="true"><div class="orbit"></div><div class="metal" style="background-position:100% 0%"></div></div>
+       <div class="feature-body"><h2>Server Management</h2><p>Roles, channels, and automation for smooth day-to-day server operations.</p>
+       <div class="chipset"><a class="chip" href="commands.html?command=role" aria-label="View command ,role">,role</a><a class="chip" href="commands.html?command=reactionrole" aria-label="View command ,reactionrole">,reactionrole</a></div></div>
+    </article>
+<article class="feature reveal" style="--k:0">
+       <div class="art" aria-hidden="true"><div class="orbit"></div><div class="metal" style="background-position:0% 100%"></div></div>
+       <div class="feature-body"><h2>Analytics &amp; Logging</h2><p>Clear records of activity, actions, and growth over time.</p>
+       <div class="chipset"><a class="chip" href="commands.html?command=log%20add" aria-label="View command ,log add">,log add</a><a class="chip" href="commands.html?command=history" aria-label="View command ,history">,history</a></div></div>
+    </article>
+<article class="feature reveal" style="--k:1">
+       <div class="art" aria-hidden="true"><div class="orbit"></div><div class="metal" style="background-position:50% 100%"></div></div>
+       <div class="feature-body"><h2>Fun &amp; Entertainment</h2><p>Roleplay, games, and utilities that make your server feel alive.</p>
+       <div class="chipset"><a class="chip" href="commands.html?command=roleplay" aria-label="View command ,roleplay">,roleplay</a><a class="chip" href="commands.html?command=poll" aria-label="View command ,poll">,poll</a></div></div>
+    </article>
+<article class="feature reveal" style="--k:2">
+       <div class="art" aria-hidden="true"><div class="orbit"></div><div class="metal" style="background-position:100% 100%"></div></div>
+       <div class="feature-body"><h2>Community Features</h2><p>Welcome flows, levels, and rewards that recognize your members.</p>
+       <div class="chipset"><a class="chip" href="commands.html?command=welcome" aria-label="View command ,welcome">,welcome</a><a class="chip" href="commands.html?command=levels" aria-label="View command ,levels">,levels</a></div></div>
+    </article>
+</div>
+    <div class="spot reveal">
+      <div role="group" aria-label="Community command previews" class="spotnav"><button type="button" data-spot="0" aria-pressed="true" aria-controls="show0"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-roblox"/></svg>Roblox</button><button type="button" data-spot="1" aria-pressed="false" aria-controls="show1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>Starboard</button><button type="button" data-spot="2" aria-pressed="false" aria-controls="show2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mask"/></svg>Clownboard</button><button type="button" data-spot="3" aria-pressed="false" aria-controls="show3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>Booster Roles</button></div>
+      <div class="gallery" aria-live="polite"><section class="spotpage" aria-label="Roblox" id="show0">
+     <div class="bubble">
+      <div class="author"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><strong>Malencholy</strong><small>APP</small></div>
+      <div class="embed">
+        <h2><a href="commands.html?command=roblox%20link" aria-label="View command ,roblox link"><code>,roblox link <span>&lt;username&gt;</span></code></a></h2>
+        <p>Link your Roblox account to your Discord account.</p>
+        <div class="chipset"><a class="chip" href="commands.html?command=roblox%20verify" aria-label="View command ,roblox verify">,roblox verify</a><a class="chip" href="commands.html?command=roblox%20outfits" aria-label="View command ,roblox outfits">,roblox outfits</a></div>
+      </div>
+     </div>
+    </section><section class="spotpage" aria-label="Starboard" id="show1" hidden>
+     <div class="bubble">
+      <div class="author"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><strong>Malencholy</strong><small>APP</small></div>
+      <div class="embed">
+        <h2><a href="commands.html?command=starboard" aria-label="View command ,starboard"><code>,starboard</code></a></h2>
+        <p>Showcase the best messages in your server.</p>
+        <div class="chipset"><a class="chip" href="commands.html?command=starboard%20set" aria-label="View command ,starboard set">,starboard set</a><a class="chip" href="commands.html?command=starboard%20emoji" aria-label="View command ,starboard emoji">,starboard emoji</a></div>
+      </div>
+     </div>
+    </section><section class="spotpage" aria-label="Clownboard" id="show2" hidden>
+     <div class="bubble">
+      <div class="author"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><strong>Malencholy</strong><small>APP</small></div>
+      <div class="embed">
+        <h2><a href="commands.html?command=clownboard" aria-label="View command ,clownboard"><code>,clownboard</code></a></h2>
+        <p>Showcase the worst messages in your server.</p>
+        <div class="chipset"><a class="chip" href="commands.html?command=clownboard%20set" aria-label="View command ,clownboard set">,clownboard set</a><a class="chip" href="commands.html?command=clownboard%20ignore" aria-label="View command ,clownboard ignore">,clownboard ignore</a></div>
+      </div>
+     </div>
+    </section><section class="spotpage" aria-label="Booster Roles" id="show3" hidden>
+     <div class="bubble">
+      <div class="author"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><strong>Malencholy</strong><small>APP</small></div>
+      <div class="embed">
+        <h2><a href="commands.html?command=boosterrole%20share" aria-label="View command ,boosterrole share"><code>,boosterrole share <span>&lt;member&gt;</span></code></a></h2>
+        <p>Share your booster role with others.</p>
+        <div class="chipset"><a class="chip" href="commands.html?command=boosterrole%20award" aria-label="View command ,boosterrole award">,boosterrole award</a><a class="chip" href="commands.html?command=boosterrole%20icon" aria-label="View command ,boosterrole icon">,boosterrole icon</a></div>
+      </div>
+     </div>
+    </section></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footrow">
+    <a class="credit" href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg>© Malencholy</a>
+    <nav aria-label="Resources">
+      <a href="https://discord.com/oauth2/authorize?client_id=1413945312283988220&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite to Discord</a>
+      <a href="docs.html">Docs</a>
+      <a href="https://discord.gg/hHWEurhSHA" target="_blank" rel="noopener noreferrer">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

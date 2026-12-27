@@ -1,0 +1,70 @@
+.policy,.docbody{padding:1.6rem 2rem 2rem;line-height:1.7;overflow-wrap:anywhere}
+.policy h2,.docpage h3,#status h3{font-size:1.145rem;line-height:1.35;letter-spacing:-.035em;margin:1.75rem 0 .6rem}
+.policy p,.docbody p,.docbody ul,.policy li{color:var(--text-muted);margin:.56rem 0}
+.policy p:first-child{margin:0}
+.policy a{color:#ddd;text-decoration:underline}
+.policy strong,.docpage strong{color:#f4f4f4}
+.docs-grid{display:grid;grid-template-columns:12.8rem 1fr;grid-template-rows:minmax(0,1fr);min-height:0;flex:1}
+#toc button{font-size:.94rem;min-height:2.75rem;border-radius:.68rem;text-align:left;color:var(--muted);padding:.55rem .9rem}
+#toc button:hover,#toc button[aria-pressed=true]{background:var(--border-soft);color:var(--text-main)}
+.toctop{display:none}
+.docpage h2,#statusText{font-size:1.6rem;line-height:1.25;letter-spacing:-.046em}
+.docpage .info,.docpage .example{background:#191919;padding:.85rem 1.15rem;border-radius:.75rem;margin:1.15rem 0;border:1px solid var(--border-strong)}
+.docpage .example{background:#070707}
+.example code{display:block;padding:0;border:0;background:none;white-space:pre-wrap}
+.docpage .selectwrap{margin:1.2rem 0}
+.docpage select{background:#1b1b1b}
+.docpage ul{padding-left:1.1rem}
+.docpage li{margin:.5rem 0}
+.docpage details{border-bottom:1px solid var(--border-strong)}
+.docpage details[open] .icon{transform:rotate(180deg)}
+.docpage summary{padding:.72rem 0}
+.docpage details p{margin:.1rem 0 .85rem}
+.dialogfoot{padding:1.02rem 1.62rem;border-top:1px solid var(--border-soft);justify-content:space-between;font-size:.93rem;background:#111}
+.dialogfoot .icon{width:1.08rem;margin-right:.45rem;vertical-align:-.27em}
+#statusText{font-size:1.4rem}#published .status-grid{grid-template-columns:repeat(3,1fr)}#published .status-grid div{padding:.6rem .35rem;text-align:center}
+.status-actions{margin-top:1.5rem;gap:1rem;justify-content:space-between}
+.status-actions button{font-size:.95rem;min-height:2.8rem}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.status-grid div{padding:.8rem .9rem;border:1px solid var(--border-soft);background:#151515;border-radius:.88rem;overflow-wrap:anywhere}
+.status-grid dt{margin:0 0 .22rem}
+#shards p{overflow-wrap:anywhere;font-size:.94rem;color:var(--text-muted);border-top:1px solid var(--border-soft);padding:.7rem 0}
+#cmdDesc,#checked{margin-top:.6rem;color:var(--text-muted)}
+#command dt,.status-grid dt{color:var(--text-muted);font-size:.875rem;margin:1.25rem 0 .32rem}
+
+.policy,.docbody{overflow:visible;min-width:0}
+#docs{max-width:65rem}
+#privacy{max-width:50rem}
+#status{max-width:42rem}
+.docs-grid{grid-template-columns:14rem minmax(0,1fr);grid-template-rows:auto;align-items:start}
+#toc{display:flex;flex-direction:column;position:sticky;top:calc(var(--height) + .8rem);padding:1.4rem 1.1rem 1.5rem;gap:.4rem}
+#toc button{transition:background-color .25s,color .25s}
+.docbody{min-height:23rem;border-left:1px solid var(--border-soft);padding:1.8rem 2.1rem 2.15rem}
+.docpage .example code{white-space:pre-wrap;overflow-wrap:anywhere}
+.dialogfoot{border-radius:0 0 1.55rem 1.55rem}
+.status-actions{border-top:1px solid var(--border-soft);padding-top:1.4rem}
+#statusText{letter-spacing:-.04em;display:flex;align-items:center;gap:.72rem}
+#statusText:before{content:"";display:block;flex:none;background:#b3b3b3;width:.57rem;height:.57rem;border-radius:50%;box-shadow:0 0 .55rem #fffa,0 0 0 .25rem #fff1}
+#status .status-grid dt{margin:0 0 .25rem}
+.status-grid dd{font-size:1.42rem;line-height:1.28;font-weight:700;letter-spacing:-.038em}
+#status .pad{padding:2rem}
+#shards p{margin:.25rem 0}
+
+@media(max-width:42rem){
+ .toctop{display:block;margin:.8rem 1.1rem .3rem}
+ #toc{display:none}
+ .docs-grid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .docpage h2{font-size:1.33rem}
+ .dialogfoot{padding:1rem 1.22rem}
+ .docpage code{font-size:.89rem}
+}
+
+@media(max-width:42rem){
+  .docbody,.policy,#status .pad{padding:1.2rem}
+  .docbody{border-left:none}
+  .toctop{margin:1.2rem 1.15rem .25rem}
+  #statusText{font-size:1.2rem}
+  #status .status-grid{gap:.3rem}
+  .status-grid dd{font-size:1.08rem}
+  .status-grid dt{font-size:.78rem}
+}

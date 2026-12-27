@@ -1,0 +1,16 @@
+.faq{max-width:52rem;margin-bottom:clamp(5.2rem,9vw,9rem)}
+.faq details{padding:0 1.55rem;border-radius:1.25rem;border:1px solid var(--border-soft);background:#101010}
+.faq summary{font-weight:700;letter-spacing:-.035em;font-size:1.12rem;padding:1.4rem 0}
+.faq details p{padding:0 0 1.4rem;color:var(--muted)}
+.faq details[open] .icon{transform:rotate(45deg)}
+
+@media(max-width:42rem){
+ .faq details{padding-inline:1.16rem}
+ .faq summary{font-size:1.04rem}
+}
+
+.faq{margin-bottom:3rem}
+.faq details{background:linear-gradient(140deg,#151515,#0a0a0a);transition:border-color .2s}
+.faq details:hover{border-color:var(--border-strong)}
+.faq-actions{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.faq-actions .btn{min-height:3rem;padding:.7rem 1.1rem}
